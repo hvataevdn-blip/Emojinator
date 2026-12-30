@@ -4,7 +4,7 @@
 
 Плагин для [exteraGram](https://exteragram.app/ru) на Android. При отправке он добавляет в конец сообщения случайный эмодзи. По умолчанию слова в сообщении не влияют на выбор.
 
-**[Скачать zeka_smile.plugin](https://github.com/hvataevdn-blip/Emojinator/raw/refs/heads/main/zeka_smile.plugin)** · Версия 1.4.1 · Авторы — Зёка и ChatGPT
+**[Скачать zeka_smile.plugin](https://github.com/hvataevdn-blip/Emojinator/raw/refs/heads/main/releases/1.4.2/zeka_smile.plugin)** · Версия 1.4.2 · Авторы — Зёка и ChatGPT
 
 ## Установка через каталог
 
