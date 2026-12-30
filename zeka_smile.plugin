@@ -5,9 +5,9 @@ from ui.settings import Header, Input, Text, Switch
 
 __id__ = "zeka_smile"
 __name__ = "Эмодзиинатор"
-__description__ = "Добавляет случайный смайлик при отправке. Слова из списка имеют приоритет. Пропускает команды с / и сообщения на пределе длины."
+__description__ = "Добавляет случайный смайлик при отправке. Правила для слов и сочетаний можно включить в настройках. Пропускает команды с / и сообщения на пределе длины."
 __author__ = "Зёка и ChatGPT"
-__version__ = "1.4.0"
+__version__ = "1.4.1"
 __category__ = "chats"
 __icon__ = "exteraPlugins/1"
 __app_version__ = ">=12.5.1"
@@ -324,6 +324,8 @@ class ZekaSmile(BasePlugin):
     def create_settings(self):
         return [
             Header(text="Эмодзиинатор"),
+            Switch(key="word_rules", text="Правила для слов и сочетаний", default=False,
+                   subtext="Если включено, совпадения из списка имеют приоритет над случайным набором."),
             Text(text="Слова и смайлики", subtext="\n".join(
                 key + "  " + value for key, value in RULES.items()), icon="msg_info"),
             Header(text="Случайный результат"),
@@ -346,7 +348,9 @@ class ZekaSmile(BasePlugin):
         peer = getattr(params, "peer", None)
         if not peer or not self.get_setting(chat_key(account, peer), True):
             return HookResult()
-        options = [emoji for pattern, emoji in PATTERNS if pattern.search(text)]
+        options = []
+        if self.get_setting("word_rules", False):
+            options = [emoji for pattern, emoji in PATTERNS if pattern.search(text)]
         if not options:
             if not self.get_setting("use_all", True):
                 options = (self.get_setting("pool", "") or "").split()
