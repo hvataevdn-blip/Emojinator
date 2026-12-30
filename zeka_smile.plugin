@@ -7,7 +7,7 @@ __id__ = "zeka_smile"
 __name__ = "Эмодзиинатор"
 __description__ = "Добавляет случайный смайлик при отправке. Правила для слов и сочетаний можно включить в настройках. Пропускает команды с / и сообщения на пределе длины."
 __author__ = "Зёка и ChatGPT"
-__version__ = "1.4.2"
+__version__ = "1.4.3"
 __category__ = "chats"
 __icon__ = "exteraPlugins/1"
 __app_version__ = ">=12.5.1"
@@ -266,6 +266,17 @@ ALL_EMOJI = tuple("""
 """.split())
 WITH_COMPONENTS = ALL_EMOJI + tuple("🏻 🏼 🏽 🏾 🏿 🦰 🦱 🦳 🦲".split())
 
+def allowed_without_flags(emoji):
+    value = emoji.replace("\ufe0f", "")
+    if value in ("🇦🇶", "🏴‍☠"):
+        return True
+    return not (value.startswith(("🏁", "🚩", "🎌", "🏴", "🏳", "⛳"))
+                or re.match(r"[🇦-🇿]{2}", value))
+
+
+NO_FLAGS = tuple(e for e in ALL_EMOJI if allowed_without_flags(e))
+NO_FLAGS_COMPONENTS = NO_FLAGS + WITH_COMPONENTS[len(ALL_EMOJI):]
+
 RULES = {
     "петя": "👺", "ренат": "👹", "тимоха": "💩", "дурак": "💀",
     "бутуз": "👶🏼", "карапуз": "👶🏾", "шкет": "👶", "суп": "🧛🏻‍♂️",
@@ -331,6 +342,8 @@ class ZekaSmile(BasePlugin):
             Header(text="Случайный результат"),
             Switch(key="use_all", text="Все 3 963 эмодзи Unicode", default=True,
                    subtext="Отключи, чтобы выбирать только из своего набора."),
+            Switch(key="exclude_flags", text="Исключить флаги", default=False,
+                   subtext="Из флагов остаются только Антарктида 🇦🇶 и пиратский 🏴‍☠️. Действует и на свой набор."),
             Switch(key="components", text="Добавить 9 отдельных компонентов", default=False,
                    subtext="В полном наборе отдельно могут выпасть оттенки кожи и варианты волос."),
             Input(key="pool", text="Свой набор", default="",
@@ -352,10 +365,19 @@ class ZekaSmile(BasePlugin):
         if self.get_setting("word_rules", False):
             options = [emoji for pattern, emoji in PATTERNS if pattern.search(text)]
         if not options:
+            exclude_flags = self.get_setting("exclude_flags", False)
             if not self.get_setting("use_all", True):
                 options = (self.get_setting("pool", "") or "").split()
+                if options and exclude_flags:
+                    options = [e for e in options if allowed_without_flags(e)]
+                    if not options:
+                        return HookResult()
             if not options:
-                options = WITH_COMPONENTS if self.get_setting("components", False) else ALL_EMOJI
+                components = self.get_setting("components", False)
+                if exclude_flags:
+                    options = NO_FLAGS_COMPONENTS if components else NO_FLAGS
+                else:
+                    options = WITH_COMPONENTS if components else ALL_EMOJI
         result = text + ("" if text[-1].isspace() else " ") + random.choice(options)
         if len(result.encode("utf-16-le", errors="surrogatepass")) > 8192:
             return HookResult()

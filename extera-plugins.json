@@ -10,15 +10,15 @@
       "name": "Эмодзиинатор",
       "description": "Добавляет случайный смайлик при отправке. Правила для слов и сочетаний можно включить в настройках. Пропускает команды с / и сообщения на пределе длины.",
       "author": "Зёка и ChatGPT",
-      "version": "1.4.2",
+      "version": "1.4.3",
       "category": "chats",
       "icon": "exteraPlugins/1",
       "app_version": ">=12.5.1",
       "sdk_version": ">=1.4.4.3",
-      "file": "releases/1.4.2/zeka_smile.plugin",
-      "size": 56754,
-      "sha256": "f51da5e1880ad7d96d4431bc5715c073cfaf3be8f9e68df68cecfbcec5348bb5",
-      "updated_at": "2026-12-30T11:57:44Z"
+      "file": "releases/1.4.3/zeka_smile.plugin",
+      "size": 57904,
+      "sha256": "5c3557841fe1cfb3bd7e8c6c08d8baef4f3b121931af7e46fe84c2cc6854581f",
+      "updated_at": "2026-12-30T12:02:27Z"
     }
   ]
 }
