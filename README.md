@@ -4,9 +4,19 @@
 
 Плагин для [exteraGram](https://exteragram.app/ru) на Android. При отправке он добавляет в конец сообщения случайный эмодзи. Если в тексте есть слова из таблицы, плагин выбирает только среди подходящих вариантов.
 
-**[Скачать zeka_smile.plugin](https://github.com/hvataevdn-blip/Emojinator/raw/refs/heads/main/zeka_smile.plugin)** · Версия 1.3.0 · Авторы — Зёка и ChatGPT
+**[Скачать zeka_smile.plugin](https://github.com/hvataevdn-blip/Emojinator/raw/refs/heads/main/zeka_smile.plugin)** · Версия 1.3.1 · Авторы — Зёка и ChatGPT
 
-## Установка
+## Установка через каталог
+
+[Добавить репозиторий в exteraGram](https://t.me/exteraPluginRepo?git=https%3A%2F%2Fgithub.com%2Fhvataevdn-blip%2FEmojinator)
+
+В каталоге плагинов выбери «Добавить репозиторий», вставь адрес ниже и нажми «Добавить». Открой «Эмодзиинатор» и установи плагин.
+
+```text
+https://github.com/hvataevdn-blip/Emojinator
+```
+
+## Установка из файла
 
 1. В полной версии exteraGram открой настройки клиента и включи плагины. Требуются exteraGram 12.5.1 или новее и SDK от 1.4.4.3.
 2. Отправь скачанный файл в «Избранное» как документ. Открой его прямо в чате, установи и включи плагин.
